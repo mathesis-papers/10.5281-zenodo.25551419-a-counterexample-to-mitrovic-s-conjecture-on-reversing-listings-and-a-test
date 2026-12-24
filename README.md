@@ -5,13 +5,15 @@
 Two interleaved descending chains refute Mitrović's Conjecture 5.1 in Linear function of a poset (arXiv:2504.20975v1, §5, p. 23) by realizing an interval cancellation studied by Babson and Hersh and by Gessel. Five elements are necessary, and we determine all four orders of this size when labels record positions in the listing. For arbitrary size we characterize reversing listings with zero Euler character by a covering condition on intervals and a recurrence with values zero and one.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25551420](https://doi.org/10.5281/zenodo.25551420)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25551419](https://doi.org/10.5281/zenodo.25551419)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [mitrovic-reversing-listings](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mitrovic-reversing-listings?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). A counterexample to Mitrović's conjecture on reversing listings and a test for cancellation. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mitrovic-reversing-listings?version=1
+Haobo Ma, Wenlin Zhang (2026). A counterexample to Mitrović's conjecture on reversing listings and a test for cancellation. Mathesis, version 1. https://doi.org/10.5281/zenodo.25551420
 
 ## Statement progress
 
