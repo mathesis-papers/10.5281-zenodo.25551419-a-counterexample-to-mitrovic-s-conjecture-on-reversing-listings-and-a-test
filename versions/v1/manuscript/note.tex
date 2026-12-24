@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A counterexample to Mitrovi\'{c}'s conjecture on reversing listings and a test for cancellation},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Compatible border sets; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Comp}{Comp}
+\DeclareMathOperator{\Rev}{Rev}
+
+\title{A counterexample to Mitrovi\'{c}'s conjecture on\\ reversing listings and a test for cancellation}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Two interleaved descending chains refute Mitrovi\'{c}'s Conjecture~5.1
+in \emph{Linear function of a poset} (arXiv:2504.20975v1, \S5, p.~23)
+by realizing an interval cancellation studied by Babson and Hersh and by Gessel.
+Five elements are necessary, and we determine all four orders of this size
+when labels record positions in the listing. For arbitrary size we characterize reversing
+listings with zero Euler character by a covering condition on intervals
+and a recurrence with values zero and one.
+\end{abstract}
+
+\section{The five-element example}
+Can the Euler character vanish even when every border occurs in a minimal
+compatible set? The answer is yes. The key is to make a block admissible
+exactly when its length is at most two.
+
+For a poset $P$ with $n\ge1$ elements, let $\omega=(\omega_1,\ldots,\omega_n)$
+list each element once. Write $[m]=\{1,\ldots,m\}$, with $[0]=\varnothing$.
+Put $B=[n-1]$. A set $T\subseteq B$ specifies a border after each position in $T$.
+It is \emph{compatible} if each resulting consecutive block lists a linear
+extension of its induced subposet. Following Mitrovi\'{c}~\cite[pp.~8--9]{M},
+write $\Comp(P,\omega)$ for this family of border sets. Its Euler character is
+\[
+ \chi_{\Comp(P,\omega)}
+   =\sum_{T\in\Comp(P,\omega)}(-1)^{n-1-|T|}.
+\]
+The listing is \emph{$P$-reversing}, written $\omega\in\Rev(P)$, if the
+inclusion-minimal compatible sets have union $[n-1]$.
+
+Mitrovi\'{c}'s Lemma~3.3~\cite[p.~8]{M} gives vanishing outside $\Rev(P)$.
+Conjecture~5.1~\cite[\S5, p.~23]{M} states the converse.
+\begin{quote}
+``If $P$ is a poset and $\omega\in\Rev(P)$, then $\chi_{\Comp(P,\omega)}\ne0$.''
+\end{quote}
+
+Take the disjoint union of the chains $5<_P3<_P1$ and $4<_P2$,
+with listing $(1,2,3,4,5)$. Every block of length at least three contains
+two elements of the same parity in reverse order. Every shorter block is
+an antichain. Thus a set is compatible exactly when it meets each of
+\[
+ \{1,2\},\qquad \{2,3\},\qquad \{3,4\}.
+\]
+The first and last pairs force at least two borders. Of the four ways
+to choose one from each, only $\{1,4\}$ misses the middle pair.
+The remaining choices
+$\{1,3\},\{2,3\},\{2,4\}$ cover all four positions. Every triple contains
+one of these choices, so they are exactly the minimal sets. All four
+triples and the full set contribute as well. Hence the listing is
+$P$-reversing and its Euler character is $3-4+1=0$.
+
+Babson and Hersh~\cite[\S2, pp.~7--8]{BH} use these very intervals in
+a matching on sets of ranks meeting every interval. In the corrected example
+the last pair of faces is $\{1,3\}$ and $\{1,3,4\}$.
+Gessel~\cite[PDF p.~47]{W} gives the same intervals for the word $abcde$
+with forbidden factors $abc,bcd,cde$.
+
+Equivalently, this is the cancellation for the word $a^5$ with forbidden subword $a^3$
+in Gessel~\cite[p.~1284, after Theorem~4.5]{G}. Indeed the allowed blocks
+are $a$ and $a^2$. The coefficient of $x^5$ in $(1+x+x^2)^{-1}$
+counts their factorizations with sign $(-1)^r$ for $r$ blocks, the
+negative of our sign at length five.
+
+\section{Which border families occur?}
+For $1\le i<j\le n$ write $[i,j)=\{i,i+1,\ldots,j-1\}$.
+A reversed pair $\omega_j<_P\omega_i$ requires a border in $[i,j)$.
+These conditions suffice, since every failure of a block to be a linear
+extension gives such a pair. Let $\mathcal I$ consist of the
+inclusion-minimal intervals from these pairs. Meeting these intervals
+suffices because each discarded interval contains a retained one.
+
+\begin{proposition}
+A nonempty upward-closed family $\mathcal A$ of subsets of
+$B=\{1,\ldots,n-1\}$, $n\ge1$, is the family of compatible border sets
+of some listed poset if and only if the complement in $B$ of each maximal
+set outside $\mathcal A$ is an interval. One can realize every such
+family both by a disjoint union of chains and by a poset with no induced
+disjoint union of two two-element chains.
+\end{proposition}
+\begin{proof}
+For a listing, the incompatible sets are exactly the subsets of the
+sets $B\setminus I$ for $I\in\mathcal I$. These complements are pairwise
+incomparable, proving necessity.
+
+Conversely, take the stated complements as $\mathcal I$. They are
+nonempty intervals forming an inclusion antichain, and membership in
+$\mathcal A$ means meeting them all. Use the identity listing on $[n]$.
+For each $[i,j)\in\mathcal I$ draw an arrow $j\to i$. Distinct left
+endpoints and distinct right endpoints give at most one incoming and
+one outgoing arrow at each vertex. Labels decrease, so these paths give
+disjoint chains. Transitivity adds only pairs whose intervals contain
+an original one.
+
+Alternatively, declare $j<_P i$ exactly when $j>i$ and $[i,j)$ contains
+a member of $\mathcal I$. This strict order is transitive by interval
+containment and imposes the same border conditions. The strict lower
+sets are final segments of $[n]$ in numerical order, hence nested.
+Two disjoint two-element chains would require incomparable lower sets
+at their tops if the subposet were induced.
+\end{proof}
+
+Mitrovi\'{c}~\cite[Example~3.4, p.~8, and \S5, p.~23]{M} gives an
+upward-closed family with minimal members $\{1,2\},\{1,3\},\{2,4\}$
+that cannot arise from a listing. Indeed $\{2,3\}$ is maximal outside
+the family and its complement $\{1,4\}$ has a gap. Swapping border
+labels $1$ and $3$ gives exactly the realizable family in Section~1.
+
+\section{A test for every listing}
+Mitrovi\'{c}~\cite[p.~23, after Conjecture~5.1]{M} suggests characterizing
+the pairs for which reversing and cancellation occur together. Both
+conditions can be read from the reversed pairs.
+
+\begin{theorem}
+Let $\omega$ list an $n$-element poset $P$, $n\ge1$, and let $\mathcal I$
+be the inclusion-minimal intervals $[i,j)$ with $i<j$ and $\omega_j<_P\omega_i$.
+The listing is reversing exactly when $\bigcup\mathcal I=[n-1]$.
+For $1\le k\le n$ put
+\[
+ a_k=\max\bigl(\{0\}\cup\{i: \exists j,\ 1\le i<j\le k,\ \omega_j<_P\omega_i\}\bigr),
+ \qquad b_{-1}=0,\quad b_0=1,\quad b_k=b_{a_k-1}.
+\]
+The Euler character of the compatible border sets is
+$(-1)^n(b_n-b_{n-1})$. Thus a reversing listing has character zero
+exactly when $b_n=b_{n-1}$.
+\end{theorem}
+\begin{proof}
+A border outside the union can always be deleted. For $x\in I\in\mathcal I$,
+the set $(B\setminus I)\cup\{x\}$ meets all intervals, since no other
+member lies inside $I$. Any minimal compatible subset must retain $x$.
+
+Let $d_k$ count compatible decompositions of the first $k$ entries with
+sign $(-1)^r$ for $r$ blocks, including $d_0=1$ for the empty prefix.
+A final block starting at $t+1$ is allowed precisely when $t\ge a_k$.
+Indeed a reversed pair lies in that block exactly when some left endpoint
+of a reversed pair in the prefix exceeds $t$. Appending a block changes
+the sign, giving
+\[
+ d_k=-\sum_{t=a_k}^{k-1}d_t,\qquad
+ \sum_{t=0}^k d_t=\sum_{t=0}^{a_k-1}d_t.
+\]
+The empty sum is zero. The prefix sums therefore equal $b_k$ by induction.
+A decomposition into $r$ blocks has $r-1$ borders and contributes
+$(-1)^{n-r}$ to the character, giving the formula.
+\end{proof}
+
+For the two chains in Section~1 the last two prefix sums coincide.
+Here $a_k+1$ is the earliest possible start of the final block.
+\[
+\begin{array}{c|rrrrrr}
+k &0&1&2&3&4&5\\ \hline
+a_k &\text{--}&0&0&1&2&3\\
+b_k &1&0&0&1&0&0
+\end{array}
+\]
+
+The bound $|\chi_{\Comp(P,\omega)}|\le1$ also follows from the reciprocal-series theorem of
+Iyudu and Vlassopoulos~\cite[Corollary~4.1, p.~8]{IV} and
+Gessel~\cite[Theorem~1.1, p.~1279]{G}. Take the word $\omega$ on distinct
+letters and forbid its factors $\omega_i\cdots\omega_j$ for
+$[i,j)\in\mathcal I$. These words have length at least two and none
+contains another. A block avoids them exactly when it is a linear
+extension. Expanding the reciprocal of the sum of all avoiding words
+(including the empty word) as a geometric series gives coefficient $d_n$
+at $\omega$. The recurrence above computes that coefficient directly
+from the order.
+
+\begin{corollary}
+For any listing $\omega$ of a finite nonempty poset $P$ and any compatible
+border set $S$, the local character of Mitrovi\'{c}~\cite[p.~8]{M}
+$\chi_{\Comp(P,\omega)}(S)=\sum_{T\subseteq S,\ T\in\Comp(P,\omega)}
+(-1)^{|S|-|T|}$ belongs to $\{-1,0,1\}$.
+\end{corollary}
+\begin{proof}
+Intersect the minimal reversed-pair intervals with $S$. The intersections
+are nonempty since $S$ is compatible, and are intervals in the order
+on $S$. After numbering $S$ increasingly and dropping redundant supersets,
+Proposition~1 realizes the sets meeting these intervals as compatible
+sets on $|S|+1$ entries. Apply Theorem~2.
+\end{proof}
+Thus each individual summand in Mitrovi\'{c}'s fundamental-basis
+expansion~\cite[Theorem~4.10, p.~12]{M} has absolute value at most one.
+
+\begin{corollary}
+For each $n\ge5$ a poset with a reversing listing of Euler character
+zero exists both among disjoint unions of chains and among posets
+without an induced disjoint union of two two-element chains.
+\end{corollary}
+\begin{proof}
+Adjoin the singletons $\{5\},\ldots,\{n-1\}$ (if any) to the three
+intervals of Section~1. Proposition~1 realizes the family of sets
+meeting them in both classes. All added borders are compulsory, so
+the minimal sets still cover every border and the number of omitted
+borders in each term stays unchanged.
+\end{proof}
+
+\section{All smallest examples}
+\begin{corollary}
+Let $P$ be a poset on $[n]$, $1\le n\le5$, listed in numerical order.
+The listing is reversing with Euler character zero exactly when $n=5$
+and the strict order consists of
+\[
+ 5<_P3,\quad 3<_P1,\quad 5<_P1,\quad 4<_P2
+\]
+with the relations $4<_P1$ and $5<_P2$ each optional.
+\end{corollary}
+\begin{proof}
+Assume the listing is reversing. By Theorem~2 the minimal intervals $\mathcal I$ cover $B$.
+For $n\ge2$ the sum over covers below is Gessel's cluster polynomial at
+$-1$ for the forbidden factors in Section~3~\cite[Lemma~2.1 and p.~1281]{G}.
+Inclusion--exclusion over missed intervals gives
+\[
+ \chi_{\Comp(P,\omega)}
+ =(-1)^{|B|}\sum_{\substack{\mathcal J\subseteq\mathcal I\\
+                            \bigcup\mathcal J=B}}(-1)^{|\mathcal J|}.
+\]
+Indeed sets missing every interval in $\mathcal J$ cancel in pairs by
+toggling any uncovered border. For a cover only the empty set remains.
+
+If the sum vanishes, a proper subfamily also covers $B$, since the full
+family contributes a sign. Let $I$ be an omitted interval. Distinct
+intervals must cover its two endpoints, as none contains $I$. They must
+extend strictly to the left and right respectively. Hence there are at
+least four borders, two in $I$ and one on each side. Equality forces
+$I=\{2,3\}$ and the others $\{1,2\},\{3,4\}$. No further interval is
+incomparable under inclusion with all three.
+
+The three pairs force the two chains in Section~1. Adjacent entries
+cannot be in descending order, since this would give a singleton
+interval. Nor can $i<_P i+1$ hold. For $i\le3$ it would imply
+$i+2<_P i+1$, and for $i=4$ it would imply $4<_P3$.
+Only the pairs $\{1,4\}$ and $\{2,5\}$ remain undecided.
+The relations $1<_P4$ and $2<_P5$ would force $3<_P4$ and $2<_P3$,
+respectively. Either or both opposite relations may be added without
+further transitive consequences, and their intervals contain existing
+ones. All four orders therefore give the cancellation of Section~1.
+\end{proof}
+
+\noindent\textbf{Verification.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Poset/MitrovicConjectureFiveOneRefutation.lean}{Lean source},
+\texttt{compatible\_iff\_hits} equates block compatibility with
+separation of every reversed pair. The declaration \texttt{result}
+refutes Conjecture~5.1 with the two chains of Section~1, using indices
+starting at zero. Sections~2--4 give written proofs. The accompanying
+program checks the border and character tests on all labelled orders
+through size five.
+
+\begin{thebibliography}{9}
+\bibitem{BH} Eric Babson and Patricia Hersh,
+\emph{Discrete Morse functions from lexicographic orders},
+corrected version (2018).
+\href{https://arxiv.org/pdf/math/0311265v2}{arXiv:math/0311265v2}.
+\bibitem{G} Ira M. Gessel, \emph{An application of the Goulden--Jackson
+cluster theorem}, Algebraic Combinatorics \textbf{5} (2022), 1279--1286.
+\href{https://doi.org/10.5802/alco.210}{doi:10.5802/alco.210}.
+\bibitem{W} Ira M. Gessel,
+\href{https://people.brandeis.edu/~gessel/homepage/slides/Goulden-Jackson\%20Slides.pdf}{\emph{An Application of the Goulden-Jackson Cluster Theorem}},
+University of Waterloo, 25 May 2022, slides.
+\bibitem{IV} Natalia Iyudu and Ioannis Vlassopoulos,
+\emph{Homologies of monomial operads and algebras} (2020).
+\href{https://arxiv.org/pdf/2008.00985v1}{arXiv:2008.00985v1}.
+\bibitem{M} Stefan Mitrovi\'{c}, \emph{Linear function of a poset} (2025).
+\href{https://arxiv.org/pdf/2504.20975v1}{arXiv:2504.20975v1}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

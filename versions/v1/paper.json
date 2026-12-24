@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 69086,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "ba5475dc8b1e2082b35403522c2fda11a4a3086dfda89bbf5cdd8310c4ba91dc",
+      "sha256": "ba5475dc8b1e2082b35403522c2fda11a4a3086dfda89bbf5cdd8310c4ba91dc"
+    },
+    "source": {
+      "bytes": 7944,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "70f54b62e033262726d5fe6d122c359be3a177fe1a38b24e745626aaf1aea6e4",
+      "sha256": "70f54b62e033262726d5fe6d122c359be3a177fe1a38b24e745626aaf1aea6e4"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Two interleaved descending chains refute Mitrović's Conjecture 5.1 in Linear function of a poset (arXiv:2504.20975v1, §5, p. 23) by realizing an interval cancellation studied by Babson and Hersh and by Gessel. Five elements are necessary, and we determine all four orders of this size when labels record positions in the listing. For arbitrary size we characterize reversing listings with zero Euler character by a covering condition on intervals and a recurrence with values zero and one.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "10faae66ff52d6bccc1261e8edfd1c0fe129fbb2",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/10faae66ff52d6bccc1261e8edfd1c0fe129fbb2/D5/S3/Combinatorics/Poset/MitrovicConjectureFiveOneRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 69086,
+      "sha256": "ba5475dc8b1e2082b35403522c2fda11a4a3086dfda89bbf5cdd8310c4ba91dc",
+      "url": "/api/v1/collected-papers/mitrovic-reversing-listings/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-23T21:21:36.525979674Z",
+    "record": "mitrovic-reversing-listings",
+    "repository_name": "10.5281-zenodo.25551419-a-counterexample-to-mitrovic-s-conjecture-on-reversing-listings-and-a-test",
+    "source": {
+      "bytes": 7944,
+      "sha256": "70f54b62e033262726d5fe6d122c359be3a177fe1a38b24e745626aaf1aea6e4",
+      "url": "/api/v1/collected-papers/mitrovic-reversing-listings/files/source?version=1"
+    },
+    "title": "A counterexample to Mitrović's conjecture on reversing listings and a test for cancellation",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-23T21:21:36.525979674Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "mitrovic-reversing-listings"
+  }
+}
